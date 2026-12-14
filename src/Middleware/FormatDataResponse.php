@@ -17,7 +17,6 @@ use Yiisoft\DataResponse\DataResponseFormatterInterface;
  *
  * @deprecated Use {@see DataResponseMiddleware} instead.
  *
- * @psalm-suppress DeprecatedInterface
  */
 class FormatDataResponse implements MiddlewareInterface
 {

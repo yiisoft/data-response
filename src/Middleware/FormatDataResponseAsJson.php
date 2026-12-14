@@ -12,7 +12,6 @@ use Yiisoft\DataResponse\Formatter\JsonDataResponseFormatter;
  *
  * @deprecated Use {@see JsonDataResponseMiddleware} instead.
  *
- * @psalm-suppress DeprecatedClass
  */
 final class FormatDataResponseAsJson extends FormatDataResponse
 {

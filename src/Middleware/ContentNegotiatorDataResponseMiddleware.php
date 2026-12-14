@@ -29,7 +29,7 @@ final class ContentNegotiatorDataResponseMiddleware implements MiddlewareInterfa
      * @param FormatterInterface|RequestHandlerInterface|null $fallback Formatter or request handler
      * to use when no match is found. If `null`, the response is returned unmodified.
      *
-     * @psalm-param array<string, FormatterInterface> $formatters
+     * @param array<string, FormatterInterface> $formatters
      */
     public function __construct(
         private readonly array $formatters = [],
@@ -71,6 +71,11 @@ final class ContentNegotiatorDataResponseMiddleware implements MiddlewareInterfa
         return $this->fallback->formatResponse($response);
     }
 
+    /**
+     * Checks the formatters.
+     *
+     * @param array<string, FormatterInterface> $formatters The formatters to check.
+     */
     private function checkFormatters(array $formatters): void
     {
         foreach ($formatters as $contentType => $formatter) {

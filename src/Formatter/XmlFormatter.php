@@ -13,6 +13,7 @@ use Traversable;
 use Yiisoft\Http\Header;
 use Yiisoft\Strings\NumericHelper;
 
+use function get_object_vars;
 use function is_array;
 use function is_float;
 use function is_int;
@@ -93,7 +94,7 @@ final class XmlFormatter implements FormatterInterface
                     continue;
                 }
 
-                /** @psalm-var scalar $value */
+                /** @var scalar $value */
 
                 $this->setScalarValueToDomElement($child, $value);
             }
@@ -106,7 +107,7 @@ final class XmlFormatter implements FormatterInterface
             return;
         }
 
-        /** @psalm-var scalar $data */
+        /** @var scalar $data */
 
         $this->setScalarValueToDomElement($element, $data);
     }
@@ -143,10 +144,7 @@ final class XmlFormatter implements FormatterInterface
 
         $data = [];
 
-        /**
-         * @var string $property
-         */
-        foreach ($object as $property => $value) {
+        foreach (get_object_vars($object) as $property => $value) {
             $data[$property] = $value;
         }
 

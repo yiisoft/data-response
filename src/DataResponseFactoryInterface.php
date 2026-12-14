@@ -11,7 +11,6 @@ use Yiisoft\Http\Status;
  *
  * @deprecated Use {@see ResponseFactory\DataResponseFactoryInterface} instead.
  *
- * @psalm-suppress DeprecatedClass
  */
 interface DataResponseFactoryInterface
 {

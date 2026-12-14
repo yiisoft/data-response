@@ -19,7 +19,6 @@ trait ResponseContentTrait
      *
      * @param string $contentType The content type. For example, "text/html".
      *
-     * @psalm-suppress DeprecatedClass
      */
     public function withContentType(string $contentType): self
     {
@@ -33,7 +32,6 @@ trait ResponseContentTrait
      *
      * @param string $encoding The encoding. For example, "UTF-8".
      *
-     * @psalm-suppress DeprecatedClass
      */
     public function withEncoding(string $encoding): self
     {

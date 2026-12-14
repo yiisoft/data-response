@@ -26,7 +26,7 @@ final class ContentNegotiatorResponseFactory
      * @param DataResponseFactoryInterface|RequestHandlerInterface $fallback Factory or request handler
      * to use when no match is found.
      *
-     * @psalm-param array<string, DataResponseFactoryInterface> $factories
+     * @param array<string, DataResponseFactoryInterface> $factories
      */
     public function __construct(
         private readonly array $factories,
@@ -70,6 +70,11 @@ final class ContentNegotiatorResponseFactory
         return $this->fallback->createResponse($data, $code, $reasonPhrase);
     }
 
+    /**
+     * Checks the factories.
+     *
+     * @param array<string, DataResponseFactoryInterface> $factories The factories to check.
+     */
     private function checkFactories(array $factories): void
     {
         foreach ($factories as $contentType => $factory) {

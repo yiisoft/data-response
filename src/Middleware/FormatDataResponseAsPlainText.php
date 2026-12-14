@@ -12,7 +12,6 @@ use Yiisoft\DataResponse\Formatter\PlainTextDataResponseFormatter;
  *
  * @deprecated Use {@see PlainTextDataResponseMiddleware} instead.
  *
- * @psalm-suppress DeprecatedClass
  */
 final class FormatDataResponseAsPlainText extends FormatDataResponse
 {

@@ -32,7 +32,7 @@ interface XmlDataInterface
      * The data can be any scalar values, instances of `XmlDataInterface`,
      * and nested arrays of any level consisting of the above values.
      *
-     * @return array The data to format as XML.
+     * @return array<array-key, scalar|XmlDataInterface|array<array-key, mixed>|null> The data to format as XML.
      */
     public function xmlData(): array;
 }

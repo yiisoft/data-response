@@ -28,7 +28,6 @@ use function sprintf;
  *
  * @deprecated Use {@see DataStream} instead.
  *
- * @psalm-suppress DeprecatedInterface
  */
 final class DataResponse implements ResponseInterface
 {
@@ -212,7 +211,7 @@ final class DataResponse implements ResponseInterface
      *
      * @return bool Whether the formatter has been set.
      *
-     * @psalm-assert-if-true !null $this->responseFormatter
+     * @phpstan-assert-if-true !null $this->responseFormatter
      */
     public function hasResponseFormatter(): bool
     {
@@ -279,9 +278,10 @@ final class DataResponse implements ResponseInterface
             return;
         }
 
+        $responseFormatter = $this->responseFormatter;
         $this->clearResponseBody();
         $this->formatted = true;
-        $response = $this->responseFormatter->format($this);
+        $response = $responseFormatter->format($this);
 
         if ($response instanceof self) {
             throw new RuntimeException(sprintf(

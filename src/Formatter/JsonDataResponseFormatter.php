@@ -19,7 +19,6 @@ use const JSON_UNESCAPED_UNICODE;
  *
  * @deprecated Use {@see DataStream} with {@see JsonFormatter} instead.
  *
- * @psalm-suppress DeprecatedTrait, DeprecatedInterface
  */
 final class JsonDataResponseFormatter implements DataResponseFormatterInterface
 {

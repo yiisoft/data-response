@@ -20,7 +20,6 @@ use function sprintf;
  *
  * @deprecated Use {@see DataStream} with {@see HtmlFormatter} instead.
  *
- * @psalm-suppress DeprecatedTrait, DeprecatedInterface
  */
 final class HtmlDataResponseFormatter implements DataResponseFormatterInterface
 {

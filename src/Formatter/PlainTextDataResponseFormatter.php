@@ -19,7 +19,6 @@ use function sprintf;
  *
  * @deprecated Use {@see DataStream} with {@see PlainTextFormatter} instead.
  *
- * @psalm-suppress DeprecatedTrait, DeprecatedInterface
  */
 final class PlainTextDataResponseFormatter implements DataResponseFormatterInterface
 {

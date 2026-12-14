@@ -12,7 +12,6 @@ use Yiisoft\DataResponse\Formatter\FormatterInterface;
  *
  * @deprecated Use {@see FormatterInterface} instead.
  *
- * @psalm-suppress DeprecatedClass
  */
 interface DataResponseFormatterInterface
 {

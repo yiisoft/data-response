@@ -15,6 +15,7 @@ use Yiisoft\Strings\NumericHelper;
 use Yiisoft\DataResponse\DataResponse;
 use Yiisoft\DataResponse\DataResponseFormatterInterface;
 
+use function get_object_vars;
 use function is_array;
 use function is_float;
 use function is_int;
@@ -25,7 +26,6 @@ use function is_object;
  *
  * @deprecated Use {@see DataStream} with {@see XmlFormatter} instead.
  *
- * @psalm-suppress DeprecatedTrait, DeprecatedInterface
  */
 final class XmlDataResponseFormatter implements DataResponseFormatterInterface
 {
@@ -127,7 +127,7 @@ final class XmlDataResponseFormatter implements DataResponseFormatterInterface
                     continue;
                 }
 
-                /** @psalm-var scalar $value */
+                /** @var scalar $value */
 
                 $this->setScalarValueToDomElement($child, $value);
             }
@@ -140,7 +140,7 @@ final class XmlDataResponseFormatter implements DataResponseFormatterInterface
             return;
         }
 
-        /** @psalm-var scalar $data */
+        /** @var scalar $data */
 
         $this->setScalarValueToDomElement($element, $data);
     }
@@ -177,10 +177,7 @@ final class XmlDataResponseFormatter implements DataResponseFormatterInterface
 
         $data = [];
 
-        /**
-         * @var string $property
-         */
-        foreach ($object as $property => $value) {
+        foreach (get_object_vars($object) as $property => $value) {
             $data[$property] = $value;
         }
 

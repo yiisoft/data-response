@@ -24,12 +24,11 @@ use function sprintf;
  *
  * @deprecated Use {@see ContentNegotiatorDataResponseMiddleware} instead.
  *
- * @psalm-suppress DeprecatedInterface
  */
 final class ContentNegotiator implements MiddlewareInterface
 {
     /**
-     * @psalm-var array<string, DataResponseFormatterInterface>
+     * @var array<string, DataResponseFormatterInterface>
      */
     private array $contentFormatters;
 
@@ -37,7 +36,7 @@ final class ContentNegotiator implements MiddlewareInterface
      * @param array $contentFormatters The array key is the content type, and the value is an instance of
      * {@see DataResponseFormatterInterface}.
      *
-     * @psalm-param array<string, DataResponseFormatterInterface> $contentFormatters
+     * @param array<string, DataResponseFormatterInterface> $contentFormatters
      */
     public function __construct(array $contentFormatters)
     {
@@ -51,7 +50,7 @@ final class ContentNegotiator implements MiddlewareInterface
      * @param array $contentFormatters The array key is the content type, and the value is an instance of
      * {@see DataResponseFormatterInterface}.
      *
-     * @psalm-param array<string, DataResponseFormatterInterface> $contentFormatters
+     * @param array<string, DataResponseFormatterInterface> $contentFormatters
      */
     public function withContentFormatters(array $contentFormatters): self
     {
@@ -82,7 +81,7 @@ final class ContentNegotiator implements MiddlewareInterface
     /**
      * Checks the content formatters.
      *
-     * @param array $contentFormatters The content formatters to check.
+     * @param array<string, DataResponseFormatterInterface> $contentFormatters The content formatters to check.
      */
     private function checkFormatters(array $contentFormatters): void
     {
