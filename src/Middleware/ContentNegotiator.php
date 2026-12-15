@@ -23,7 +23,6 @@ use function sprintf;
  * @link https://developer.mozilla.org/en-US/docs/Web/HTTP/Content_negotiation
  *
  * @deprecated Use {@see ContentNegotiatorDataResponseMiddleware} instead.
- *
  */
 final class ContentNegotiator implements MiddlewareInterface
 {
@@ -33,10 +32,8 @@ final class ContentNegotiator implements MiddlewareInterface
     private array $contentFormatters;
 
     /**
-     * @param array $contentFormatters The array key is the content type, and the value is an instance of
-     * {@see DataResponseFormatterInterface}.
-     *
-     * @param array<string, DataResponseFormatterInterface> $contentFormatters
+     * @param array<string, DataResponseFormatterInterface> $contentFormatters The array key is the content type,
+     * and the value is an instance of {@see DataResponseFormatterInterface}.
      */
     public function __construct(array $contentFormatters)
     {
@@ -47,10 +44,8 @@ final class ContentNegotiator implements MiddlewareInterface
     /**
      * Returns a new instance with the specified content formatters.
      *
-     * @param array $contentFormatters The array key is the content type, and the value is an instance of
-     * {@see DataResponseFormatterInterface}.
-     *
-     * @param array<string, DataResponseFormatterInterface> $contentFormatters
+     * @param array<string, DataResponseFormatterInterface> $contentFormatters The array key is the content type,
+     * and the value is an instance of {@see DataResponseFormatterInterface}.
      */
     public function withContentFormatters(array $contentFormatters): self
     {
@@ -81,7 +76,7 @@ final class ContentNegotiator implements MiddlewareInterface
     /**
      * Checks the content formatters.
      *
-     * @param array<string, DataResponseFormatterInterface> $contentFormatters The content formatters to check.
+     * @param mixed[] $contentFormatters The content formatters to check.
      */
     private function checkFormatters(array $contentFormatters): void
     {

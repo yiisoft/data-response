@@ -2,9 +2,8 @@
 
 ## 2.2.1 under development
 
-- Chg #122: Replace Psalm with PHPStan (@dyaskur)
+- Chg #122: Replace Psalm with PHPStan (@dyaskur, @vjik)
 - Enh #123: Add PHP 8.6 support (@dyaskur)
-- no changes in this release.
 
 ## 2.2.0 February 23, 2026
 

@@ -27,7 +27,6 @@ use function sprintf;
  * {@see JsonDataResponseFormatter} when {@see DataResponse::getBody()} is called.
  *
  * @deprecated Use {@see DataStream} instead.
- *
  */
 final class DataResponse implements ResponseInterface
 {
@@ -278,10 +277,10 @@ final class DataResponse implements ResponseInterface
             return;
         }
 
-        $responseFormatter = $this->responseFormatter;
         $this->clearResponseBody();
         $this->formatted = true;
-        $response = $responseFormatter->format($this);
+        /** @phpstan-ignore method.nonObject (The formatter is not null, see hasResponseFormatter() above) */
+        $response = $this->responseFormatter->format($this);
 
         if ($response instanceof self) {
             throw new RuntimeException(sprintf(

@@ -15,7 +15,6 @@ use Yiisoft\Strings\NumericHelper;
 use Yiisoft\DataResponse\DataResponse;
 use Yiisoft\DataResponse\DataResponseFormatterInterface;
 
-use function get_object_vars;
 use function is_array;
 use function is_float;
 use function is_int;
@@ -25,7 +24,6 @@ use function is_object;
  * `XmlDataResponseFormatter` formats the response data as XML.
  *
  * @deprecated Use {@see DataStream} with {@see XmlFormatter} instead.
- *
  */
 final class XmlDataResponseFormatter implements DataResponseFormatterInterface
 {
@@ -177,7 +175,12 @@ final class XmlDataResponseFormatter implements DataResponseFormatterInterface
 
         $data = [];
 
-        foreach (get_object_vars($object) as $property => $value) {
+        /**
+         * @var string $property
+         *
+         * @phpstan-ignore foreach.nonIterable (Iterating over an object yields its public properties)
+         */
+        foreach ($object as $property => $value) {
             $data[$property] = $value;
         }
 

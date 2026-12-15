@@ -21,12 +21,10 @@ use function sprintf;
 final class ContentNegotiatorResponseFactory
 {
     /**
-     * @param DataResponseFactoryInterface[] $factories Map of content types to factories.
+     * @param array<string, DataResponseFactoryInterface> $factories Map of content types to factories.
      * For example: `['application/json' => $jsonFactory, 'application/xml' => $xmlFactory]`.
      * @param DataResponseFactoryInterface|RequestHandlerInterface $fallback Factory or request handler
      * to use when no match is found.
-     *
-     * @param array<string, DataResponseFactoryInterface> $factories
      */
     public function __construct(
         private readonly array $factories,
@@ -73,7 +71,7 @@ final class ContentNegotiatorResponseFactory
     /**
      * Checks the factories.
      *
-     * @param array<string, DataResponseFactoryInterface> $factories The factories to check.
+     * @param mixed[] $factories The factories to check.
      */
     private function checkFactories(array $factories): void
     {

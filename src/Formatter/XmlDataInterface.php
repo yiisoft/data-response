@@ -6,6 +6,8 @@ namespace Yiisoft\DataResponse\Formatter;
 
 /**
  * Interface provides methods used when formatting objects {@see XmlFormatter} as XML data.
+ *
+ * @phpstan-type XmlData scalar|XmlDataInterface|XmlData[]|null
  */
 interface XmlDataInterface
 {
@@ -29,10 +31,10 @@ interface XmlDataInterface
     /**
      * Returns an array of data to format as XML.
      *
-     * The data can be any scalar values, instances of `XmlDataInterface`,
+     * The data can be any scalar values, `null`, instances of `XmlDataInterface`,
      * and nested arrays of any level consisting of the above values.
      *
-     * @return array<array-key, scalar|XmlDataInterface|array<array-key, mixed>|null> The data to format as XML.
+     * @return XmlData[] The data to format as XML.
      */
     public function xmlData(): array;
 }
