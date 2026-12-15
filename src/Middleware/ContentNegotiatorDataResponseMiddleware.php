@@ -24,12 +24,10 @@ use function sprintf;
 final class ContentNegotiatorDataResponseMiddleware implements MiddlewareInterface
 {
     /**
-     * @param FormatterInterface[] $formatters Map of content types to formatters.
+     * @param array<string, FormatterInterface> $formatters Map of content types to formatters.
      * For example: `['application/json' => new JsonFormatter(), 'application/xml' => new XmlFormatter()]`.
      * @param FormatterInterface|RequestHandlerInterface|null $fallback Formatter or request handler
      * to use when no match is found. If `null`, the response is returned unmodified.
-     *
-     * @param array<string, FormatterInterface> $formatters
      */
     public function __construct(
         private readonly array $formatters = [],
@@ -74,7 +72,7 @@ final class ContentNegotiatorDataResponseMiddleware implements MiddlewareInterfa
     /**
      * Checks the formatters.
      *
-     * @param array<string, FormatterInterface> $formatters The formatters to check.
+     * @param mixed[] $formatters The formatters to check.
      */
     private function checkFormatters(array $formatters): void
     {
