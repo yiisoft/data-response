@@ -1,6 +1,6 @@
 # Yii Data Response Change Log
 
-## 2.2.1 under development
+## 2.2.1 December 15, 2026
 
 - Chg #122: Replace Psalm with PHPStan (@dyaskur, @vjik)
 - Enh #123: Add PHP 8.6 support (@dyaskur)
