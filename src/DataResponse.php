@@ -27,7 +27,6 @@ use function sprintf;
  * {@see JsonDataResponseFormatter} when {@see DataResponse::getBody()} is called.
  *
  * @deprecated Use {@see DataStream} instead.
- *
  */
 final class DataResponse implements ResponseInterface
 {

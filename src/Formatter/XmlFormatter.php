@@ -93,8 +93,6 @@ final class XmlFormatter implements FormatterInterface
                     continue;
                 }
 
-                /** @var scalar $value */
-
                 $this->setScalarValueToDomElement($child, $value);
             }
 
@@ -105,8 +103,6 @@ final class XmlFormatter implements FormatterInterface
             $this->buildObject($dom, $element, $data);
             return;
         }
-
-        /** @var scalar $data */
 
         $this->setScalarValueToDomElement($element, $data);
     }

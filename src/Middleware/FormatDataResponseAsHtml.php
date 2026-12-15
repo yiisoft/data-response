@@ -11,7 +11,6 @@ use Yiisoft\DataResponse\Formatter\HtmlDataResponseFormatter;
  * instance of the data response {@see DataResponse}, if the formatter was not added earlier.
  *
  * @deprecated Use {@see HtmlDataResponseMiddleware} instead.
- *
  */
 final class FormatDataResponseAsHtml extends FormatDataResponse
 {

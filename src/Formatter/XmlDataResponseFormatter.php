@@ -24,7 +24,6 @@ use function is_object;
  * `XmlDataResponseFormatter` formats the response data as XML.
  *
  * @deprecated Use {@see DataStream} with {@see XmlFormatter} instead.
- *
  */
 final class XmlDataResponseFormatter implements DataResponseFormatterInterface
 {
@@ -126,8 +125,6 @@ final class XmlDataResponseFormatter implements DataResponseFormatterInterface
                     continue;
                 }
 
-                /** @var scalar $value */
-
                 $this->setScalarValueToDomElement($child, $value);
             }
 
@@ -138,8 +135,6 @@ final class XmlDataResponseFormatter implements DataResponseFormatterInterface
             $this->buildObject($dom, $element, $data);
             return;
         }
-
-        /** @var scalar $data */
 
         $this->setScalarValueToDomElement($element, $data);
     }
