@@ -23,21 +23,17 @@ use function sprintf;
  * @link https://developer.mozilla.org/en-US/docs/Web/HTTP/Content_negotiation
  *
  * @deprecated Use {@see ContentNegotiatorDataResponseMiddleware} instead.
- *
- * @psalm-suppress DeprecatedInterface
  */
 final class ContentNegotiator implements MiddlewareInterface
 {
     /**
-     * @psalm-var array<string, DataResponseFormatterInterface>
+     * @var array<string, DataResponseFormatterInterface>
      */
     private array $contentFormatters;
 
     /**
-     * @param array $contentFormatters The array key is the content type, and the value is an instance of
-     * {@see DataResponseFormatterInterface}.
-     *
-     * @psalm-param array<string, DataResponseFormatterInterface> $contentFormatters
+     * @param array<string, DataResponseFormatterInterface> $contentFormatters The array key is the content type,
+     * and the value is an instance of {@see DataResponseFormatterInterface}.
      */
     public function __construct(array $contentFormatters)
     {
@@ -48,10 +44,8 @@ final class ContentNegotiator implements MiddlewareInterface
     /**
      * Returns a new instance with the specified content formatters.
      *
-     * @param array $contentFormatters The array key is the content type, and the value is an instance of
-     * {@see DataResponseFormatterInterface}.
-     *
-     * @psalm-param array<string, DataResponseFormatterInterface> $contentFormatters
+     * @param array<string, DataResponseFormatterInterface> $contentFormatters The array key is the content type,
+     * and the value is an instance of {@see DataResponseFormatterInterface}.
      */
     public function withContentFormatters(array $contentFormatters): self
     {
@@ -82,7 +76,7 @@ final class ContentNegotiator implements MiddlewareInterface
     /**
      * Checks the content formatters.
      *
-     * @param array $contentFormatters The content formatters to check.
+     * @param mixed[] $contentFormatters The content formatters to check.
      */
     private function checkFormatters(array $contentFormatters): void
     {

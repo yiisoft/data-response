@@ -24,8 +24,6 @@ use function is_object;
  * `XmlDataResponseFormatter` formats the response data as XML.
  *
  * @deprecated Use {@see DataStream} with {@see XmlFormatter} instead.
- *
- * @psalm-suppress DeprecatedTrait, DeprecatedInterface
  */
 final class XmlDataResponseFormatter implements DataResponseFormatterInterface
 {
@@ -127,7 +125,7 @@ final class XmlDataResponseFormatter implements DataResponseFormatterInterface
                     continue;
                 }
 
-                /** @psalm-var scalar $value */
+                /** @var scalar $value */
 
                 $this->setScalarValueToDomElement($child, $value);
             }
@@ -140,7 +138,7 @@ final class XmlDataResponseFormatter implements DataResponseFormatterInterface
             return;
         }
 
-        /** @psalm-var scalar $data */
+        /** @var scalar $data */
 
         $this->setScalarValueToDomElement($element, $data);
     }
@@ -179,6 +177,8 @@ final class XmlDataResponseFormatter implements DataResponseFormatterInterface
 
         /**
          * @var string $property
+         *
+         * @phpstan-ignore foreach.nonIterable (Iterating over an object yields its public properties)
          */
         foreach ($object as $property => $value) {
             $data[$property] = $value;

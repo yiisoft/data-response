@@ -27,8 +27,6 @@ use function sprintf;
  * {@see JsonDataResponseFormatter} when {@see DataResponse::getBody()} is called.
  *
  * @deprecated Use {@see DataStream} instead.
- *
- * @psalm-suppress DeprecatedInterface
  */
 final class DataResponse implements ResponseInterface
 {
@@ -212,7 +210,7 @@ final class DataResponse implements ResponseInterface
      *
      * @return bool Whether the formatter has been set.
      *
-     * @psalm-assert-if-true !null $this->responseFormatter
+     * @phpstan-assert-if-true !null $this->responseFormatter
      */
     public function hasResponseFormatter(): bool
     {
@@ -281,6 +279,7 @@ final class DataResponse implements ResponseInterface
 
         $this->clearResponseBody();
         $this->formatted = true;
+        /** @phpstan-ignore method.nonObject (The formatter is not null, see hasResponseFormatter() above) */
         $response = $this->responseFormatter->format($this);
 
         if ($response instanceof self) {

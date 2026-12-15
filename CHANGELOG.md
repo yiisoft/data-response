@@ -2,7 +2,7 @@
 
 ## 2.2.1 under development
 
-- no changes in this release.
+- Chg #122: Replace Psalm with PHPStan (@dyaskur, @vjik)
 
 ## 2.2.0 February 23, 2026
 

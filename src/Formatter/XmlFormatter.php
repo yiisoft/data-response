@@ -93,7 +93,7 @@ final class XmlFormatter implements FormatterInterface
                     continue;
                 }
 
-                /** @psalm-var scalar $value */
+                /** @var scalar $value */
 
                 $this->setScalarValueToDomElement($child, $value);
             }
@@ -106,7 +106,7 @@ final class XmlFormatter implements FormatterInterface
             return;
         }
 
-        /** @psalm-var scalar $data */
+        /** @var scalar $data */
 
         $this->setScalarValueToDomElement($element, $data);
     }
@@ -145,6 +145,8 @@ final class XmlFormatter implements FormatterInterface
 
         /**
          * @var string $property
+         *
+         * @phpstan-ignore foreach.nonIterable (Iterating over an object yields its public properties)
          */
         foreach ($object as $property => $value) {
             $data[$property] = $value;

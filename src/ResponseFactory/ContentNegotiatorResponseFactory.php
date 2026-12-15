@@ -21,12 +21,10 @@ use function sprintf;
 final class ContentNegotiatorResponseFactory
 {
     /**
-     * @param DataResponseFactoryInterface[] $factories Map of content types to factories.
+     * @param array<string, DataResponseFactoryInterface> $factories Map of content types to factories.
      * For example: `['application/json' => $jsonFactory, 'application/xml' => $xmlFactory]`.
      * @param DataResponseFactoryInterface|RequestHandlerInterface $fallback Factory or request handler
      * to use when no match is found.
-     *
-     * @psalm-param array<string, DataResponseFactoryInterface> $factories
      */
     public function __construct(
         private readonly array $factories,
@@ -70,6 +68,11 @@ final class ContentNegotiatorResponseFactory
         return $this->fallback->createResponse($data, $code, $reasonPhrase);
     }
 
+    /**
+     * Checks the factories.
+     *
+     * @param mixed[] $factories The factories to check.
+     */
     private function checkFactories(array $factories): void
     {
         foreach ($factories as $contentType => $factory) {
